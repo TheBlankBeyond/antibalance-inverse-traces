@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Cite the manuscript and specify the version used when referring to the verification artifacts."
+type: software
+title: "Antibalance and Sharp Submodularity Ratios for Principal Inverse Traces"
+authors:
+  - name: "The Blank Beyond"
+version: "1.0.0"
+preferred-citation:
+  type: unpublished
+  title: "Antibalance and Sharp Submodularity Ratios for Principal Inverse Traces"
+  authors:
+    - name: "The Blank Beyond"

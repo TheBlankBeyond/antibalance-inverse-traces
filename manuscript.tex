@@ -1,0 +1,909 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{url}
+\hypersetup{pdftitle={Antibalance and Sharp Submodularity Ratios for Principal Inverse Traces},
+  pdfauthor={The Blank Beyond},
+  pdfsubject={Signed matrix supports and trace-based subset selection}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\corr}{corr}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\ones}{\boldsymbol{1}}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\gammasub}{\gamma_{\mathrm{sub}}}
+\newcommand{\opnorm}[1]{\lVert #1\rVert_2}
+
+\title[Antibalance and submodularity ratios]
+  {Antibalance and Sharp Submodularity Ratios\\for Principal Inverse Traces}
+\author{The Blank Beyond}
+\date{}
+\subjclass[2020]{15A48, 05C22, 90C27, 65F55}
+\keywords{signed graph, antibalance, principal submatrix, diagonal dominance,
+  submodularity ratio, Nystr\"om approximation}
+
+\begin{document}
+\begin{abstract}
+For a real symmetric positive definite matrix \(M\), consider the set
+function \(F_M(T)=\tr(M[T]^{-1})\). A signed support is antibalanced if a
+signature switch makes all its edges negative. We prove that \(F_M\) is
+supermodular for every positive definite realization of an exact signed
+support if and only if the support is antibalanced. Necessity follows
+from a rational witness on a shortest bad cycle. Completing the
+prescribed support preserves the witness exactly and allows arbitrarily
+small absolute row-dominance ratios. We also determine the sharp
+dimension-free submodularity ratio for the associated all-coordinate
+variance reduction. With \(q\) the norm of the diagonally normalized
+off-diagonal precision and \(\theta\) the absolute row-dominance ratio,
+the infimum at each fixed \(q=\theta=t\in(0,1)\) is \(1-t\).
+The lower bound follows from classical Kantorovich and residual
+regression inequalities. For sharpness, we extend a single-target
+example of Kelner, Koehler, Meka, and Moitra by splitting the response
+coordinate while keeping both parameters fixed. The matrix bound
+gives a finite-budget gain certificate for nuclear-score greedy
+Nystr\"om selection.
+\end{abstract}
+\maketitle
+
+\section{Introduction and notation}\label{sec:intro}
+
+Let \(V\) be a finite index set and \(M\in\R^{V\times V}\) real
+symmetric positive definite (SPD). Write \(M[T]\) for its principal
+submatrix on \(T\subseteq V\) and set
+\[
+ F_M(T)=\tr(M[T]^{-1}),\qquad F_M(\varnothing)=0.
+\]
+When \(M\) is a Gaussian precision matrix, \(F_M(V\setminus S)\) is
+the sum of the conditional variances after observing \(S\) exactly.
+The same functional is the nuclear-norm residual of the column-selected
+Nystr\"om approximation of \(M^{-1}\). This connection follows from
+the Schur complement and links principal variables, Gaussian
+observation selection, and column subset selection
+\cite{McCabe1984,BelabbasWolfe2009,MahalanabisStefankovic2012,WangFisherLiu2016,
+SoodHastie2025,Colbrook2026}.
+
+For SPD Stieltjes matrices, whose off-diagonal entries are nonpositive,
+inverse-trace supermodularity follows from
+the theory of spectral functions of principal submatrices
+\cite{FriedlandGaubert2013,AtamturkGomez2018}. In addressing the SDDM and
+symmetric diagonally dominant cases of the workshop problem
+\cite[Problem 4.6]{AmselEtAl2026}, Colbrook proved sufficiency for all
+antibalanced supports, obtained a minimal diagonally dominant
+obstruction, and proved the exact converse in dimension three
+\cite[Propositions 7--8 and Corollary 13]{Colbrook2026}.
+An additional strict-diagonal-dominance example with a nonempty
+selected base is given in \cite[Appendix A.4]{Sra2026}.
+Colbrook asks which signs force supermodularity for all realizations
+in arbitrary dimension \cite[Section 7]{Colbrook2026}.
+We establish the converse by tuning a coupling on an induced bad cycle.
+For longer shortest bad cycles, the sign and magnitude of the coupling
+are controlled through the inverse of the internal path. The resulting
+witness gives the minimum base cardinality and extends exactly to the
+prescribed support.
+
+For the quantitative question, the correlation-eigenvalue bound for
+regression gives \(1-q\) after applying the Kantorovich inequality to
+the normalized residual precision
+\cite{Newman1960,DasKempe2018}. Song's matrix-valued formulation
+also gives the trace bundle inequality and the finite greedy recurrence
+\cite[Theorem 8]{Song2026}. We complement this lower estimate with an
+all-coordinate example at fixed \(q=\theta\). The construction starts
+from the three-variable single-response example of Kelner et al.\
+\cite[Example 5]{KelnerEtAl2020}. Splitting its response into coordinates
+that are independent conditional on the two predictors yields the
+matching full-trace infimum. Greedy gain guarantees then follow from
+the established ratio and curvature theorems \cite{DasKempe2018,BianEtAl2017}.
+
+For distinct \(i,j\notin A\), define the four-point defect
+\begin{equation}\label{eq:defect}
+ \Delta_M(A;i,j)=F_M(A\cup\{i,j\})-F_M(A\cup\{i\})
+                    -F_M(A\cup\{j\})+F_M(A).
+\end{equation}
+Nonnegativity of all these defects is equivalent to supermodularity.
+Indeed, each defect compares the marginal of \(i\) before and after
+adding \(j\), and an arbitrary comparison between nested bases is
+obtained by adding the intervening elements one at a time.
+
+For \(V\ne\varnothing\), set
+\begin{equation}\label{eq:parameters}
+ \begin{aligned}
+ D&=\diag M, & R&=D^{-1/2}(M-D)D^{-1/2},\\
+ q&=\opnorm{R}, &
+ \theta&=\max_{i\in V}\frac{\sum_{j\ne i}|M_{ij}|}{M_{ii}},
+ \end{aligned}
+\end{equation}
+where \(\opnorm{\cdot}\) is the Euclidean operator norm.
+We call \(\theta<1\) strict symmetric diagonal dominance.
+
+\section{Universal supermodularity and exact signed supports}\label{sec:signs}
+
+A signed support is a finite simple undirected graph \(G=(V,E)\)
+with edge signs \(\sigma_{ij}\in\{-1,1\}\). A realization is symmetric
+with \(\operatorname{sign}(M_{ij})=\sigma_{ij}\) on each edge and
+\(M_{ij}=0\) on each nonedge, for \(i\ne j\). We use \emph{exact}
+to emphasize the nonzero requirements on the edges. A switch at a
+signature \(d:V\to\{-1,1\}\) multiplies edge signs by \(d_i d_j\).
+A support is \emph{antibalanced} if some signature switches every
+edge to negative. A simple cycle of length \(k\) is \emph{bad} if
+its sign product differs from \((-1)^k\).
+
+\begin{theorem}[Universal characterization]\label{thm:universal}
+For every finite simple signed support, \(F_M\) is supermodular
+for every real SPD realization of the exact support if and only if
+the support is antibalanced.
+\end{theorem}
+
+\begin{theorem}[Arbitrarily small row dominance]\label{thm:dominance}
+A finite simple signed support is non-antibalanced if and only if,
+for every \(\eta>0\), it admits an SPD matrix \(M\) with rational
+entries and the exact signed support such that
+\(\theta(M)<\min\{1,\eta\}\) and \(\Delta_M(A;i,j)<0\) for some
+\(A\subseteq V\) and distinct \(i,j\notin A\).
+\end{theorem}
+
+\begin{corollary}[Minimum witness base]\label{cor:depth}
+On a non-antibalanced support let \(g_b\) be the minimum bad-cycle
+length. Over all real SPD exact-support realizations and all strictly
+negative four-point witnesses, the minimum cardinality of the base
+\(A\) is \(g_b-2\). For each \(\eta>0\), the same minimum is attained
+within the rational SPD exact-support realizations satisfying
+\(\theta(M)<\min\{1,\eta\}\).
+\end{corollary}
+
+\subsection{Switching and shortest bad cycles}
+
+For a signature matrix \(S=\diag(d)\), each principal block satisfies
+\((SMS)[T]=S[T]M[T]S[T]\). Since \(S[T]^2=I\), the corresponding
+inverse traces agree. The congruence also preserves positive
+definiteness and the absolute row-dominance ratios.
+
+\begin{lemma}\label{lem:cycle}
+A signed support is antibalanced exactly when it has no bad simple
+cycle. Every shortest bad cycle is induced. On such a cycle a switch
+makes all the edges of any chosen spanning path negative and the
+remaining closing edge positive.
+\end{lemma}
+
+\begin{proof}
+The product of signs along a cycle is invariant under switching.
+Conversely, root a spanning forest and choose successive vertex
+signs to make its edges negative. Each remaining edge belongs to
+a simple cycle consisting of that edge and the forest path between
+its endpoints. In the absence of a bad cycle the remaining edge is
+negative as well. This is the standard balance criterion applied
+to the negated signing \cite{Harary1953,Harary1957}.
+
+For chordlessness, give each edge the sign \(\tau_{ij}=-\sigma_{ij}\).
+The product of \(\tau\) on a bad cycle is \(-1\). A chord splits a
+simple cycle into two strictly shorter simple cycles. The product
+of their \(\tau\)-products is the original product, since the chord
+is counted twice. Thus one of the shorter cycles is bad, contradicting
+minimality \cite{CaiLinZhou2026}. To obtain the stated signs on the
+cycle, switch along the spanning path. The remaining edge must be
+positive because the product of all signs differs from \((-1)^k\).
+\end{proof}
+
+\subsection{A four-point identity and Stieltjes sufficiency}
+
+\begin{lemma}[Two-endpoint trace defect]\label{lem:defect}
+Write an SPD block on \(\{i,j\}\cup A\) in the order \(i,j,A\) as
+\[
+ M_0=\begin{pmatrix}
+ a & x & r^\T\\
+ x & b & s^\T\\
+ r & s & C
+ \end{pmatrix}.
+\]
+Define the Schur parameters and path quadratic forms by
+\begin{align*}
+ u&=a-r^\T C^{-1}r,& v&=b-s^\T C^{-1}s,&
+ w&=x-r^\T C^{-1}s,\\
+ \alpha&=r^\T C^{-2}r,& \beta&=r^\T C^{-2}s,&
+ \zeta&=s^\T C^{-2}s .
+\end{align*}
+Then
+\begin{equation}\label{eq:schur-defect}
+ \Delta_{M_0}(A;i,j)=
+ \frac{w\bigl(w[v(1+\alpha)+u(1+\zeta)]-2uv\beta\bigr)}
+      {uv(uv-w^2)} .
+\end{equation}
+For the empty base, all the terms involving \(C^{-1}\) or \(C^{-2}\)
+are zero.
+\end{lemma}
+
+\begin{proof}
+Let \(H=\begin{psmallmatrix}u&w\\w&v\end{psmallmatrix}\) and
+\(B=[\,r\ s\,]\). The block inverse formula gives
+\[
+ \tr(M_0^{-1})-\tr(C^{-1})=\tr\bigl(H^{-1}(I+B^\T C^{-2}B)\bigr).
+\]
+For either single endpoint the increment over \(\tr(C^{-1})\)
+is \((1+\alpha)/u\) or \((1+\zeta)/v\).
+The joint increment, using the explicit two-by-two inverse, has
+numerator \(v(1+\alpha)+u(1+\zeta)-2w\beta\) and denominator
+\(uv-w^2\). Subtract the two single increments over the common
+denominator \(uv(uv-w^2)\), which is positive by the SPD Schur
+complement criterion. That gives \eqref{eq:schur-defect}.
+With no base block the same calculation uses \(H=M_0\).
+For a single base vertex this is the signed-triangle calculation
+of \cite[Proposition 12]{Colbrook2026}.
+\end{proof}
+
+\begin{lemma}[Stieltjes sufficiency]\label{lem:stieltjes}
+The inverse trace is supermodular for an SPD Stieltjes matrix,
+and for every SPD realization of an antibalanced support.
+\end{lemma}
+
+\begin{proof}
+We use the standard inverse-positivity argument. For a Stieltjes
+principal block \(C\), write the solution of \(Cz=b_0\ge0\) as
+\(z=z^+-z^-\), with disjoint nonnegative parts. Then
+\[
+ 0\le (z^-)^\T b_0=(z^-)^\T C z^+-(z^-)^\T C z^-
+ \le -(z^-)^\T C z^- .
+\]
+Positive definiteness forces \(z^-=0\), proving \(C^{-1}\ge0\)
+entrywise. In \eqref{eq:schur-defect}, \(r,s\le0\) and \(x\le0\)
+give \(w\le0\), while entrywise nonnegativity of \(C^{-2}\) gives
+\(\beta\ge0\). The numerator is nonnegative because its two
+contributions are \(w^2[v(1+\alpha)+u(1+\zeta)]\) and
+\(-2uv w\beta\). The empty-base formula has the same sign.
+The signed-support conclusion follows by switching. This is a direct
+proof of the known sufficient direction
+\cite{FriedlandGaubert2013,Colbrook2026}.
+\end{proof}
+
+\subsection{Uniform obstruction on a bad cycle}
+
+\begin{proposition}[Cycle witness]\label{prop:cycle}
+Let \(k\ge3\) and give a \(k\)-cycle negative path edges and a positive
+closing edge with endpoints \(i,j\). For every rational
+\(0<\varepsilon\le1/8\) there is a rational SPD matrix on this exact
+cycle support with \(\theta=2\varepsilon\) and
+\(\Delta_M(A;i,j)<0\), where \(A\) consists of the \(k-2\) internal
+path vertices.
+\end{proposition}
+
+\begin{proof}
+Let \(m=k-2\) and let \(P_m\) be the adjacency matrix of the path on
+\(A\), in the order from \(i\) to \(j\). Define
+\[
+ C=I_m-\varepsilon P_m,\qquad r=-\varepsilon e_1,\qquad
+ s=-\varepsilon e_m .
+\]
+The path degree bound and \(2|z_\ell z_{\ell+1}|\le
+z_\ell^2+z_{\ell+1}^2\) give \(C\succeq(1-2\varepsilon)I\).
+Use \(\alpha,\beta,\zeta\) from Lemma~\ref{lem:defect} and put
+\(p=r^\T C^{-1}s\). Both \(p\) and \(\beta\) are positive.
+Indeed, \(C^{-1}\) is entrywise nonnegative by the argument of
+Lemma~\ref{lem:stieltjes}. The vector \(C^{-1}e_m\) is positive in its
+\(m\)th coordinate, since \(C^{-1}\) is SPD. A zero coordinate with a
+positive neighbor would give a negative coordinate of \(C(C^{-1}e_m)\).
+Positivity therefore propagates along the path, including when
+\(m=1\). Thus \((C^{-1})_{1m}>0\), and \((C^{-2})_{1m}>0\) follows
+by using its \(m\)th summand.
+
+Choose
+\begin{equation}\label{eq:tuning}
+ a=1+r^\T C^{-1}r,\qquad b=1+s^\T C^{-1}s,\qquad
+ w=\frac{\beta}{2+\alpha+\zeta},\qquad x=p+w .
+\end{equation}
+The inequality \(2\beta\le\alpha+\zeta\) follows by expanding
+\(\lVert C^{-1}r-C^{-1}s\rVert_2^2\). In particular \(0<w<1\).
+The endpoint Schur complement has diagonal one and off-diagonal
+\(w\), so it and \(M_0\) are SPD. All entries are rational, \(x>0\),
+and the only off-diagonal nonzeros are the cycle edges. Substituting
+\(u=v=1\) in \eqref{eq:schur-defect} yields, exactly,
+\begin{equation}\label{eq:tuned-defect}
+ \Delta_{M_0}(A;i,j)=-\frac{w\beta}{1-w^2}<0 .
+\end{equation}
+
+The lower spectral bound on \(C\) yields \(p\le\varepsilon^2/(1-2\varepsilon)\)
+and \(\beta\le\varepsilon^2/(1-2\varepsilon)^2\). Since \(w\le\beta/2\),
+\[
+ 0<x\le\varepsilon^2\left(
+ \frac{1}{1-2\varepsilon}+\frac{1}{2(1-2\varepsilon)^2}\right)
+ \le \frac{20}{9}\varepsilon^2<\varepsilon .
+\]
+The endpoint diagonal entries are at least one, and their row ratios
+are strictly below \(2\varepsilon\). Every internal vertex has
+diagonal one and two incident edges of magnitude \(\varepsilon\).
+Thus \(\theta=2\varepsilon\).
+\end{proof}
+
+\subsection{Exact embedding and proof of the characterization}
+
+\begin{proof}[Proofs of Theorems~\ref{thm:universal} and~\ref{thm:dominance}]
+If the support is non-antibalanced, select a bad cycle of minimum
+length. Lemma~\ref{lem:cycle} gives an induced cycle and its canonical
+switching. Given \(\eta>0\), choose a rational
+\(0<\varepsilon<\min\{1/8,\eta/3\}\).
+Construct the block in Proposition~\ref{prop:cycle} and switch it back
+to its prescribed signs. Keep its diagonal, set all exterior diagonal
+entries to one, and assign each required edge outside the cycle edge
+set its prescribed sign times \(\delta=\varepsilon/|V|\). Set the
+remaining off-diagonal entries to zero.
+
+Because the cycle is induced, every added edge has an endpoint
+outside the cycle. Consequently all four principal submatrices in
+\eqref{eq:defect} agree with those from the switched-back cycle
+matrix. Their defect remains exactly \eqref{eq:tuned-defect}.
+The completion has rational entries and the exact support. Its
+diagonal entries are at least one, and
+\begin{equation}\label{eq:theta-embedding}
+ 2\varepsilon\le\theta(M)
+ \le 2\varepsilon+(|V|-1)\delta<3\varepsilon<\min\{1,\eta\}.
+\end{equation}
+The lower inequality uses any internal path row. A real symmetric
+matrix with positive strict diagonal dominance margins is SPD:
+bound each cross term below by
+\(-|M_{ij}|(z_i^2+z_j^2)\) in its quadratic form. This proves
+necessity in Theorem~\ref{thm:universal} and the witness direction
+of Theorem~\ref{thm:dominance}. Lemma~\ref{lem:stieltjes} gives the
+two remaining implications.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:depth}]
+Every principal support on fewer than \(g_b\) vertices has no bad
+cycle. Lemmas~\ref{lem:cycle} and~\ref{lem:stieltjes} show that every
+four-point defect on such a submatrix is nonnegative. A strict
+witness on \(A\cup\{i,j\}\) therefore has \(|A|\ge g_b-2\).
+The shortest-cycle construction in Theorem~\ref{thm:dominance}
+reaches this lower bound under every stated dominance constraint.
+\end{proof}
+
+For triangles, arbitrarily small dominance already follows from
+Colbrook's formula: take diagonal one, path entries
+\(-\varepsilon\), and closing entry \(3\varepsilon^2/2\).
+Then \(u=v=1-\varepsilon^2\), \(w=\varepsilon^2/2\), and the bracket
+in \eqref{eq:schur-defect} is
+\(u\varepsilon^2(-1+3\varepsilon^2)\). Colbrook's four-dimensional
+example embeds a scaled triangle witness in a fully supported matrix
+\cite[Section 6]{Colbrook2026}. The construction above completes a
+cycle witness to the prescribed signed support and preserves its defect
+exactly.
+Proposition~\ref{prop:cycle} provides the uniform tuning for longer
+cycles. In particular, the universal characterization quantifies over
+realizations. For example, \(M=(1-a)I+a\ones\ones^\T\), \(0<a<1\),
+has \(F_M(T)=(|T|-1)/(1-a)+(1+(|T|-1)a)^{-1}\), including at
+\(|T|=0\). This expression is convex as a function of cardinality,
+giving supermodularity on a non-antibalanced complete support for
+\(|V|\ge3\).
+
+\section{The trace gain and its spectral lower bound}\label{sec:lower}
+
+Set \(K=M^{-1}\) and define the residual and gain on selected
+sets \(S\subseteq V\) by
+\[
+ E(S)=F_M(V\setminus S),\qquad G(S)=E(\varnothing)-E(S).
+\]
+The Nystr\"om approximation is
+\(\mathcal N_S(K)=K_{:,S}K[S]^{-1}K_{S,:}\), with
+\(\mathcal N_\varnothing(K)=0\). Ordering \(S\) before \(V\setminus S\),
+the block inverse formula gives
+\begin{equation}\label{eq:nystrom}
+ K-\mathcal N_S(K)=0_S\oplus M[V\setminus S]^{-1}\succeq0 .
+\end{equation}
+Thus its nuclear norm is \(E(S)\), including the full-set case.
+If \(X\) is centered Gaussian with covariance \(K\), this same
+Schur complement gives the nonzero block of the conditional
+covariance of \(X\) given \(X_S\). Equivalently, for any matrix \(Y\)
+with \(Y^\T Y=K\), \(\mathcal N_S(K)=Y^\T P_S Y\) where \(P_S\) is the
+orthogonal projection onto the span of \(Y_{:,S}\). Hence
+\(E(S)=\lVert(I-P_S)Y\rVert_{\mathrm F}^2\).
+These identities underlie the Gaussian and column-selection
+formulations in \cite{BelabbasWolfe2009,MahalanabisStefankovic2012,
+SoodHastie2025,Colbrook2026}.
+Complementation maps a four-point defect of \(E\) with base \(S\)
+to \(\Delta_M(V\setminus(S\cup\{i,j\});i,j)\). Subtraction from
+\(E(\varnothing)\) reverses its sign for \(G\).
+
+For a base \(L\) and a disjoint bundle \(A\), write
+\(\rho_A(L)=G(L\cup A)-G(L)\) and \(g_i(L)=\rho_{\{i\}}(L)\).
+For nonempty \(V\) use the global Das--Kempe submodularity ratio
+\begin{equation}\label{eq:ratio}
+ \gammasub(M)=
+ \min_{\substack{L,A\subseteq V,\ L\cap A=\varnothing\\ A\ne\varnothing}}
+ \frac{\sum_{i\in A}g_i(L)}{\rho_A(L)} .
+\end{equation}
+The denominators are positive by Lemma~\ref{lem:bundle} below, and
+the singleton bundles show \(\gammasub(M)\le1\).
+
+\begin{theorem}[Uniform lower bound]\label{thm:lower}
+Let \(M\) be real SPD on a finite nonempty set, with \(q<1\) as in
+\eqref{eq:parameters}. For every disjoint base and bundle,
+\begin{equation}\label{eq:bundle-lower}
+ \sum_{i\in A}g_i(L)\ \ge\ (1-q)\rho_A(L).
+\end{equation}
+Thus \(\gammasub(M)\ge1-q\). If \(M\) is strictly diagonally dominant,
+then also \(1-q\ge1-\theta>0\).
+\end{theorem}
+
+\begin{lemma}[Trace form of the bundle inequality]\label{lem:bundle}
+Let \(P=M[V\setminus L]\), \(C=P^{-1}\), \(H=C[A]\),
+\(J=\diag H\), and \(B=(C^2)[A]\), with \(A\ne\varnothing\).
+Then the bundle gain and the sum of the singleton gains are
+\begin{equation}\label{eq:trace-ratio}
+ \rho_A(L)=\tr(H^{-1}B)>0,\qquad
+ \sum_{i\in A}g_i(L)=\tr(J^{-1}B).
+\end{equation}
+If \(H\succeq cJ\) for \(c>0\), their ratio is at least \(c\).
+\end{lemma}
+
+\begin{proof}
+Equation~\eqref{eq:nystrom} applied on the residual index set
+gives the covariance reduction
+\(C_{:,A}H^{-1}C_{A,:}\) for the bundle.
+Taking traces gives the first formula, while a singleton has
+gain \((C^2)_{ii}/C_{ii}\). The matrices \(H^{-1}\) and \(B\)
+are both SPD. Trace pairing is therefore strictly positive.
+Inverting \(H\succeq cJ\) yields \(J^{-1}\succeq cH^{-1}\).
+Trace pairing against \(B\) proves the inequality.
+\end{proof}
+
+This is the trace form of the correlation comparison used in
+residual regression \cite[Lemma 13]{DasKempe2018}.
+In the Gaussian formulation, one can apply that comparison to each
+response coordinate with the same residual predictor correlation and
+sum the resulting gains. Song's matrix-valued form
+\cite[Theorem 8]{Song2026} gives the same comparison on the covariance
+reductions before taking traces.
+
+\begin{lemma}[Normalized inverse comparison]\label{lem:spectral}
+For \(M,D,R,q,\theta\) in \eqref{eq:parameters},
+\(q\le\rho(|R|)\le\theta\), where \(\rho\) is spectral radius and
+\(|R|\) is entrywise absolute value. The normalized interaction of
+each principal precision is the corresponding compression of \(R\).
+If \(U\) is a nonempty principal index set and \(q<1\), then
+\[
+ W=(I+R[U])^{-1},\qquad
+ \frac{1}{1+q}I\preceq W\preceq\frac{I-R[U]}{1-q^2}.
+\]
+For each nonempty \(A\subseteq U\) this implies
+\(W[A]\succeq(1-q)\diag(W[A])\).
+\end{lemma}
+
+\begin{proof}
+For every real vector \(z\),
+\(\lvert z^\T Rz\rvert\le |z|^\T |R||z|\).
+The symmetric spectral bound gives \(q\le\rho(|R|)\).
+The matrix \(|R|\) is similar to \(D^{-1}|M-D|\), whose maximum
+row sum is \(\theta\). Compression preserves the diagonal
+normalization formula and the norm bound by zero extension.
+
+For \(s\in[-q,q]\), the scalar spectral comparison is
+\[
+ \frac{1}{1+q}\le\frac{1}{1+s}\le\frac{1-s}{1-q^2},
+ \qquad
+ \frac{1-s}{1-q^2}-\frac{1}{1+s}
+ =\frac{q^2-s^2}{(1-q^2)(1+s)} .
+\]
+Apply the spectral theorem. In particular \(W_{ii}\le(1-q^2)^{-1}\),
+since \(R[U]\) has zero diagonal. Equivalently, that diagonal
+estimate is the classical Kantorovich inequality at \(e_i\) for
+the unit-diagonal matrix \(I+R[U]\)
+\cite[Equation (1)]{Newman1960}. Thus
+\[
+ W[A]\succeq(1+q)^{-1}I\succeq(1-q)\diag(W[A]).
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+Put \(U=V\setminus L\). Then
+\(P^{-1}=D[U]^{-1/2}W D[U]^{-1/2}\) with \(W\) from
+Lemma~\ref{lem:spectral}. The comparison for \(W[A]\) transfers
+under the same diagonal congruence to \(H\succeq(1-q)J\), since
+diagonal extraction commutes with diagonal congruence.
+Use Lemma~\ref{lem:bundle}. The empty bundle has zero gain.
+Finally \(q\le\theta\).
+\end{proof}
+
+\section{Sharpness for the complete trace}\label{sec:sharp}
+
+\begin{theorem}[Sharp fixed-parameter infimum]\label{thm:sharp}
+For every \(0<t<1\),
+\begin{equation}\label{eq:infima}
+ \inf_{q(M)=\theta(M)=t}\gammasub(M)
+ =\inf_{q(M)=t}\gammasub(M)
+ =\inf_{\theta(M)=t}\gammasub(M)=1-t ,
+\end{equation}
+where each infimum ranges over all real SPD matrices of finite
+nonzero order satisfying the indicated constraints. A two-element
+bundle at the empty base gives the matching upper sequence with
+\(q(M)=\theta(M)=t\) exactly. None of these infima is attained by a
+finite matrix. At \(t=0\) each class consists of diagonal matrices
+and the ratio is one.
+\end{theorem}
+
+For the construction, the single-response example of Kelner et al.\
+\cite[Example 5]{KelnerEtAl2020} supplies the three-variable seed.
+In its precision matrix, take \(\epsilon=1/2\), put the two
+predictors first, switch one of them, and divide the matrix by its
+predictor diagonal \(m_0>2\). The resulting diagonals are
+\(1,1,1/m_0\), the predictor coupling is \(1-1/(2m_0)\), and both
+predictor--response couplings are \(1/(2m_0)\). They are all positive.
+Damping the off-diagonal entries by \(t\) gives the \(N=1\) matrix
+of the proof below with \(h=t/(2m_0)\).
+The original example considers one response. The present objective
+also counts the two predictors as responses. The construction below
+splits the additional response into \(N\) coordinates with diagonal
+conditional precision given the predictors. This split increases
+the weight of the symmetric predictor mode in the trace and
+leaves the two structural parameters unchanged.
+
+\begin{proof}
+The lower bounds in \eqref{eq:infima} follow from
+Theorem~\ref{thm:lower} and \(q\le\theta\).
+To approach the bound, fix \(0<h<t/4\) and an integer \(N\ge1\).
+Take two hubs and \(N\) leaves. Set \(a=t-h\), \(d=2h/(tN)\)
+and \(b=(1,1)^\T\), and define
+\[
+ M_{N,h}=\begin{pmatrix}
+ \begin{matrix}1&a\\a&1\end{matrix} & (h/N)b\ones_N^\T\\
+ (h/N)\ones_Nb^\T & d I_N
+ \end{pmatrix}.
+\]
+Every absolute row ratio is \(t\), so \(\theta=t\) and strict
+diagonal dominance implies \(M_{N,h}\succ0\).
+Moreover
+\(R D^{1/2}\ones=tD^{1/2}\ones\), by the row-sum equalities
+and positivity of all nonzero off-diagonal entries.
+Together with \(q\le\theta\) this gives \(q=t\).
+
+Let \(C=M_{N,h}^{-1}\) and take \(A\) to be the two hubs, with
+empty base. For \(u=ht/2\), block elimination gives
+\begin{align*}
+ H^{-1}&=\begin{pmatrix}1&a\\a&1\end{pmatrix}-u b b^\T,\\
+ C_{\text{leaves},A}&=-\tfrac{t}{2}\ones_N b^\T H,\qquad
+ B=H\bigl(I+N(t/2)^2 b b^\T\bigr)H .
+\end{align*}
+In particular the hub Schur complement and each leaf-to-hub inverse
+row are independent of \(N\). The eigenvalues of \(H\) in the symmetric
+and antisymmetric modes are
+\[
+ p=(1+a-2u)^{-1},\qquad s=(1-a)^{-1}.
+\]
+Then \(J=\frac{p+s}{2}I\), while the corresponding eigenvalues
+of \(B\) are \(\ell p^2\) and \(s^2\), where
+\(\ell=1+Nt^2/2\). Equation~\eqref{eq:trace-ratio} gives the exact
+bundle quotient
+\begin{equation}\label{eq:sharp-ratio}
+ \mathcal R_{N,h}
+ =\frac{\ell p^2+s^2}{\tfrac{p+s}{2}(\ell p+s)} .
+\end{equation}
+As \(N\to\infty\) with \(h\) fixed, this converges to
+\(2p/(p+s)=(1-a)/(1-u)\). The latter tends to \(1-t\) as \(h\downarrow0\).
+Given any error tolerance, first choose \(h\) small and then \(N\)
+large. The parameter equalities hold for every such matrix, and its
+global ratio is at most \(\mathcal R_{N,h}\).
+
+For nonattainment, in the notation of Lemma~\ref{lem:bundle}, put
+\[
+ Q=J^{-1/2}HJ^{-1/2},\qquad
+ Z=Q^{-1/2}J^{-1/2}BJ^{-1/2}Q^{-1/2}\succ0 .
+\]
+The quotient in \eqref{eq:trace-ratio} is
+\(\tr(QZ)/\tr(Z)\). In an orthonormal eigenbasis of \(Q\), this is
+a strictly positively weighted mean of the eigenvalues of \(Q\).
+They are all at least \(1-q\), and their arithmetic mean is one
+because \(\diag Q=I\). If \(0<q<1\), the quotient exceeds \(1-q\).
+There are finitely many eligible pairs, so their minimum also
+exceeds \(1-q\). This applies to each of the three classes in
+\eqref{eq:infima}, since \(t>0\) implies a nonzero off-diagonal
+entry, and \(q\le t\) in the class with \(\theta=t\).
+At \(t=0\), diagonality makes the gain modular and its ratio one.
+\end{proof}
+
+The correlation-matrix comparison itself attains equality in order
+two: for \(R=\begin{psmallmatrix}0&q\\q&0\end{psmallmatrix}\) the
+correlation of \((I+R)^{-1}\) is \(I-R\).
+The full-trace quotient has the strictly positive weights used
+above. The family \eqref{eq:sharp-ratio} makes those weights
+concentrate asymptotically in the minimizing mode.
+
+\section{Pairwise ratios and greedy selection}\label{sec:consequences}
+
+\begin{proposition}[Fixed-dominance pairwise collapse]\label{prop:pairwise}
+For every integer \(N\ge1\) there is an SPD precision \(M_N\) with
+\(\theta=1/2\) and distinct coordinates \(i,j\) such that
+\[
+ \frac{g_i(\varnothing)}{g_i(\{j\})}
+ =\frac{289}{N+256}.
+\]
+Its global submodularity ratio is at least \(1/2\) for every \(N\).
+\end{proposition}
+
+\begin{proof}
+Use the matrix
+\[
+ M_N=
+ \begin{pmatrix}
+ 1&1/4&(16N)^{-1}\ones_N^\T\\
+ 1/4&1&(4N)^{-1}\ones_N^\T\\
+ (16N)^{-1}\ones_N&(4N)^{-1}\ones_N&N^{-1}I_N
+ \end{pmatrix},
+\]
+with \(i\) first and \(j\) second. The row ratios are
+\(5/16,1/2,5/16\) on the first hub, the second hub, and each leaf,
+respectively. The matrix is strictly diagonally dominant and SPD.
+At the empty base, solving \(M_N z=e_i\) gives
+\(z=(16/15,-4/15,0,\ldots,0)^\T\) by direct multiplication.
+The singleton formula in Lemma~\ref{lem:bundle} gives
+\(g_i(\varnothing)=\lVert z\rVert_2^2/z_i=17/15\).
+After deleting \(j\), the corresponding solution has first entry
+\(256/255\) and all leaf entries \(-16/255\). This gives
+\(g_i(\{j\})=(N+256)/255\). Taking the quotient gives the stated
+value, and Theorem~\ref{thm:lower} gives the global bound.
+\end{proof}
+
+The cancellation in the first inverse column is an all-coordinate
+example of the suppressor phenomenon. For scalar-response and
+Gaussian process examples, see
+\cite{DasKempe2008,BogunovicEtAl2020Revision,KelnerEtAl2020}.
+In particular there is no positive dimension-free lower bound on
+each nested pairwise marginal ratio as a function of \(\theta\)
+alone on the strict-diagonal-dominance class.
+
+\begin{corollary}[Greedy gain and affine residual]\label{cor:greedy}
+Let \(1\le k\le |V|\). Let \(S_{\mathrm{gr}}\) choose \(k\) elements
+greedily by maximizing \(g_i(L)\) at each step, with arbitrary ties,
+and let \(S_*\) maximize \(G\) among size-\(k\) sets. Define
+\[
+ H_k(c)=1-(1-c/k)^k .
+\]
+One may take \(c=1-q\) for \(q<1\), \(c=1-\theta\) for \(\theta<1\),
+or \(c=1\) on an antibalanced support. In each case
+\begin{align}
+ G(S_{\mathrm{gr}})&\ge H_k(c)G(S_*)\ge(1-e^{-c})G(S_*),\label{eq:greedy}\\
+ E(S_{\mathrm{gr}})&\le
+ (1-H_k(c))E(\varnothing)+H_k(c)E(S_*).\label{eq:affine}
+\end{align}
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:lower} gives the quantitative bundle inequalities,
+and Theorem~\ref{thm:universal} and complementation give submodularity
+on antibalanced supports, where the singleton sum bounds the bundle
+gain from above. The standard ratio-greedy proof is as follows
+\cite{DasKempe2018,BianEtAl2017,Song2026}.
+At an intermediate greedy base \(L\), put \(A=S_*\setminus L\).
+By monotonicity \(\rho_A(L)\ge G(S_*)-G(L)\). Since \(|A|\le k\),
+the largest available marginal is at least
+\(c[G(S_*)-G(L)]/k\). If \(A=\varnothing\) the gap is already zero.
+Iterating the gap contraction gives the first inequality of
+\eqref{eq:greedy}. The exponential bound uses \(1-x\le e^{-x}\).
+Finally \eqref{eq:affine} follows by substituting
+\(G(S)=E(\varnothing)-E(S)\).
+\end{proof}
+
+By \eqref{eq:nystrom} and Lemma~\ref{lem:bundle} the greedy marginal
+is the nuclear-score pivot \((C^2)_{ii}/C_{ii}\), with \(C\) the
+current unselected covariance block. This pivot appears in earlier
+Nystr\"om and observation-selection algorithms
+\cite{FarahatEtAl2011,WangFisherLiu2016,FornaceLindsey2024,SoodHastie2025}.
+Equation~\eqref{eq:affine} guarantees a fraction of the achievable
+residual reduction. Dividing it by \(E(S_*)>0\) introduces the
+factor \(E(\varnothing)/E(S_*)\), which can be unbounded at
+\(\theta=0\) by choosing unequal diagonal entries. For \(k=|V|\)
+both residuals are zero.
+
+\section{Scope and data}\label{sec:scope}
+
+The signed-support characterization is a universal statement over
+SPD realizations. The quantitative theorem concerns exact
+coordinate observation of an inverse kernel. Its assumptions are
+on the precision \(M\). The sharpness statement allows dimension
+and diagonal spread to vary and fixes the normalized interaction
+and row-dominance parameters themselves. The optimal greedy
+approximation factor under these constraints and possible
+improvements at fixed dimension remain separate questions.
+
+The accompanying reproduction material evaluates rational examples
+and finite signed-support certificates. The proofs above do not
+depend on a finite search.
+
+\subsection*{Formal verification}
+\input{formal-status.tex}
+
+\subsection*{AI contribution}
+Generative AI assisted with mathematical development, proof checking,
+implementation, and preparation of this article.
+
+\appendix
+\section{Near-diagonal cycle asymptotics}\label{app:asymptotics}
+
+\begin{proposition}\label{prop:asymptotics}
+For the normalized \(k\)-cycle family of
+Proposition~\ref{prop:cycle}, with \(k\ge3\) fixed and
+\(\varepsilon\downarrow0\), the defect has expansion
+\[
+ \Delta_k(\varepsilon)
+ =-\frac{(k-2)^2}{2}\varepsilon^{2k-2}+O(\varepsilon^{2k}).
+\]
+If this is a shortest bad cycle and the exterior edges in the
+exact-support completion have magnitude \(\varepsilon^2/|V|\),
+the same defect satisfies
+\[
+ \Delta_M(A;i,j)
+ =-\frac{(g_b-2)^2}{2^{2g_b-1}}\theta(M)^{2g_b-2}
+    +o\bigl(\theta(M)^{2g_b-2}\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Put \(m=k-2\) and use \(C=I-\varepsilon P_m\) from the cycle proof.
+The convergent series of \(C^{-1}\) and \(C^{-2}\) have
+coefficients \(P_m^\ell\) and \((\ell+1)P_m^\ell\) at degree
+\(\ell\), respectively. There is a unique walk of minimum length
+\(m-1\) between the endpoints of the internal path. Bipartiteness
+excludes the next length, and the same conclusion holds for one
+vertex. Consequently
+\begin{align*}
+ p&=\varepsilon^{m+1}+O(\varepsilon^{m+3}),&
+ \beta&=m\varepsilon^{m+1}+O(\varepsilon^{m+3}),\\
+ \alpha&=\varepsilon^2+O(\varepsilon^4),&
+ \zeta&=\varepsilon^2+O(\varepsilon^4).
+\end{align*}
+Substitution in \eqref{eq:tuning} gives
+\(w=\frac{m}{2}\varepsilon^{m+1}+O(\varepsilon^{m+3})\), hence the
+first expansion by \eqref{eq:tuned-defect}. The smaller exterior
+edge scale preserves the same principal blocks. The argument in
+\eqref{eq:theta-embedding} now gives
+\(\theta=2\varepsilon+O(\varepsilon^2)\), which proves the
+second expansion.
+\end{proof}
+
+The coefficients describe this normalization of the constructed family.
+Overall rescaling preserves \(\theta\) and scales the defect by
+the reciprocal factor. For comparison, if \(A_\sigma\) is the signed
+adjacency and the distinguished endpoints are adjacent, the defect
+for \(I+\varepsilon A_\sigma\) is
+\(2\varepsilon^2+O(\varepsilon^3)\). The size and trace terms in the
+inverse series cancel in the four-point difference. The two shortest
+closed walks that meet both endpoints are the two length-two
+backtracks. The same calculation for \(t^{-1}(I+M/t)^{-1}\)
+shows that uniform loading \(M+tI\) at fixed \(M\) gives
+\(2M_{ij}^2/t^3+O(t^{-4})\) for adjacent endpoints as \(t\to\infty\).
+
+\section{Conditioning and endpoint expansions}\label{app:condition}
+
+For real SPD \(M\), set
+\(\beta_M=\lambda_{\min}(M)/\lambda_{\max}(M)\).
+
+\begin{proposition}[Conditioning]\label{prop:condition}
+Every singleton gain satisfies
+\[
+ \frac{1}{\lambda_{\max}(M)}\le g_i(L)\le\frac{1}{\lambda_{\min}(M)}.
+\]
+Both the global ratio and each nested marginal ratio
+\(g_i(L)/g_i(T)\) are at least \(\beta_M\) for \(L\subseteq T\)
+and \(i\notin T\).
+For the size-\(k\) greedy gain one may use the coefficient
+\[
+ B_k(a,c)=
+ \begin{cases}
+ [1-(1-ac/k)^k]/a,&a>0,\\
+ c,&a=0
+ \end{cases}
+\]
+with \(a=1-\beta_M\) and \(c=\max\{1-q,\beta_M\}\) when \(q<1\),
+or \(c=\beta_M\) for arbitrary SPD \(M\).
+\end{proposition}
+
+\begin{proof}
+For \(P=M[V\setminus L]\), Lemma~\ref{lem:bundle}
+expresses \(g_i(L)\) as the Rayleigh quotient of \(P^{-1}\)
+at \(P^{-1/2}e_i\). Principal compression preserves the ambient
+spectral interval, yielding the stated marginal bounds.
+Comparing different bases gives the nested ratio bound.
+For a bundle, write the joint gain as a telescoping sum of
+singleton gains on successively enlarged bases. Comparing each
+summand to the corresponding original singleton gives the global
+ratio bound. The marginal interval is the conditioning estimate
+for column subset selection \cite[Lemma 9.1]{SviridenkoVondrakWard2017}
+under the Gram factorization of \(M^{-1}\).
+
+In the generalized curvature convention of
+\cite[Theorem 1]{BianEtAl2017}, a curvature upper bound \(a\) requires
+\(g_i(T)\ge(1-a)g_i(L)\) for all \(L\subseteq T\) and \(i\notin T\).
+The marginal ratio bound gives \(a=1-\beta_M\).
+The formula \(B_k(a,c)\) is increasing in \(c\) and nonincreasing in
+\(a\) on \([0,1]^2\). The latter property follows from
+\(\frac{c}{k}\sum_{j=0}^{k-1}(1-ac/k)^j\).
+Use the ratio bounds and the cited greedy theorem.
+\end{proof}
+
+For fixed \(k\ge2\), put \(b_k=1-1/k\) and let \(s=q\) or \(\theta\)
+in Corollary~\ref{cor:greedy}. The binomial expansion gives
+\begin{align*}
+ H_k(1-s)
+ &=1-b_k^k-b_k^{k-1}s
+   -\frac{k-1}{2k}b_k^{k-2}s^2+O(s^3)
+       &&(s\downarrow0),\\
+ H_k(\varepsilon)&=\varepsilon-\frac{k-1}{2k}\varepsilon^2
+       +O(\varepsilon^3)&&(\varepsilon=1-s\downarrow0).
+\end{align*}
+The corresponding exponential coefficient has expansions
+\(1-e^{-1}-e^{-1}s-\tfrac12e^{-1}s^2+O(s^3)\) and
+\(\varepsilon-\tfrac12\varepsilon^2+O(\varepsilon^3)\).
+For fixed \(a\in[0,1]\), \(B_k(a,1-s)\) has constant
+\(B_k(a,1)\) and linear term \(-(1-a/k)^{k-1}s\).
+At the other endpoint
+\(B_k(a,\varepsilon)=\varepsilon-a(k-1)\varepsilon^2/(2k)
++O(\varepsilon^3)\).
+When \(M=L+\lambda I\) with \(L\) fixed symmetric and
+\(\lambda\to\infty\), write \(\nu=\opnorm{L-\diag L}\) and
+\(d_L=\lambda_{\max}(L)-\lambda_{\min}(L)\). Diagonal
+normalization gives \(q=\nu/\lambda+O(\lambda^{-2})\), while
+spectral shifting gives \(1-\beta_M=d_L/\lambda+O(\lambda^{-2})\).
+Inserting these in \(B_k\) gives the coefficient
+\[
+ 1-\frac{\min(\nu,d_L)+\frac{k-1}{2k}d_L}{\lambda}
+ +O(\lambda^{-2})
+\]
+for the combined certificate. Using \(c=1-q\) alone replaces
+\(\min(\nu,d_L)\) by \(\nu\). Using \(c=1-\theta\) alone replaces
+it by \(\max_i\sum_{j\ne i}|L_{ij}|\).
+
+\section{Exact examples and finite certificates}\label{app:examples}
+
+At \(\varepsilon=1/10\) the tuned triangle has precision
+\[
+  \begin{pmatrix}
+  101/100 & 151/10100 & -1/10\\
+  151/10100 & 101/100 & -1/10\\
+  -1/10 & -1/10 & 1
+  \end{pmatrix}.
+\]
+The strict dominance margins are \(452/505,452/505,4/5\).
+Its three leading principal minors are
+\(101/100,\ 260094/255025,\ 40803/40804\).
+The base \(\{3\}\) and endpoints \(1,2\) give
+\(\Delta_M(\{3\};1,2)=-101/2040150\), and \(\theta=1/5\).
+
+For the Colbrook example
+\cite[Section 6]{Colbrook2026}, use
+\[
+ M=\begin{pmatrix}5&1&-2\\1&5&-2\\-2&-2&6\end{pmatrix}.
+\]
+Here \(\theta=2/3\). At budget two, the exact residuals are
+\[
+\begin{array}{c|cccccc}
+ S&\varnothing&\{1\},\{2\}&\{3\}&\{1,2\}&\{1,3\},\{2,3\}&V\\ \hline
+ E(S)&19/28&11/26&5/12&1/6&1/5&0 .
+\end{array}
+\]
+Greedy first selects \(3\), then either \(1\) or \(2\).
+The optimum is \(\{1,2\}\), which gives an achieved
+gain ratio of \(201/215\).
+This table gives \(\gammasub=558/559\) and generalized curvature
+\(4/11\) by testing all nonempty bundles and relevant nested
+singleton pairs. The dominance-only coefficient from
+Corollary~\ref{cor:greedy} is \(11/36\). Using the exact ratio
+and curvature in \(B_2\) gives \(3119778/3437291\).
+
+For dimensions \(1\) through \(5\), the numbers of switching
+isomorphism classes of signed supports are \(1,2,5,18,100\),
+consistent with published signed-graph tables \cite{BussemakerEtAl1991}.
+The numbers of non-antibalanced classes are \(0,0,1,7,66\).
+The 74 non-antibalanced classes in this range admit exact rational
+strict-dominance certificates with the witness depth of
+Corollary~\ref{cor:depth}. These finite checks test the construction
+and illustrate the distinction between the support and a single
+realization.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}
